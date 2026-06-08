@@ -337,7 +337,7 @@ class WorkerDiscovery {
       socket.addEventListener("open", () => {
         socket.send(JSON.stringify([
           "REQ",
-          `famulus-workers-${Date.now()},
+          `famulus-workers-${Date.now()}`,
           { kinds: [KIND_WORKER_ANNOUNCEMENT], "#d": [WORKER_ANNOUNCEMENT_D_TAG], limit: 100 },
         ]));
       });
