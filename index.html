@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Famulus</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="workspace">
+        <header class="mast">
+          <div>
+            <p class="eyebrow">Nostr download request</p>
+            <h1>Famulus</h1>
+          </div>
+          <div class="connection-pill" id="connectionState">Idle</div>
+        </header>
+
+        <section class="workers-panel" aria-label="Worker discovery">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Worker discovery</p>
+              <h2>Workers</h2>
+            </div>
+            <button id="refreshWorkersButton" class="ghost" type="button">Refresh</button>
+          </div>
+          <div id="workerEmptyState" class="worker-empty">
+            <span class="pulse-dot"></span>
+            Scanning relays
+          </div>
+          <div id="workerList" class="worker-list" aria-live="polite"></div>
+        </section>
+
+        <form id="jobForm" class="console">
+          <label class="field field-wide">
+            <span>YouTube URL</span>
+            <input
+              id="youtubeUrl"
+              name="youtubeUrl"
+              type="url"
+              inputmode="url"
+              autocomplete="url"
+              placeholder="https://www.youtube.com/watch?v=..."
+              required
+            />
+          </label>
+
+          <label class="field field-wide">
+            <span>Worker pubkey</span>
+            <input
+              id="workerPubkey"
+              name="workerPubkey"
+              type="text"
+              inputmode="text"
+              autocomplete="off"
+              spellcheck="false"
+              list="workerPubkeys"
+              placeholder="auto-discovered from worker announcement"
+              required
+            />
+            <datalist id="workerPubkeys"></datalist>
+          </label>
+
+          <div class="mode-row" role="radiogroup" aria-label="Download format">
+            <label>
+              <input type="radio" name="format" value="video" checked />
+              <span>Video</span>
+            </label>
+            <label>
+              <input type="radio" name="format" value="audio" />
+              <span>Audio</span>
+            </label>
+          </div>
+
+          <label class="field">
+            <span>Duration seconds</span>
+            <input id="durationSeconds" name="durationSeconds" type="number" min="1" step="1" placeholder="optional" />
+          </label>
+
+          <label class="field">
+            <span>Blossom server</span>
+            <input id="blossomServer" name="blossomServer" type="url" inputmode="url" placeholder="optional" />
+          </label>
+
+          <label class="field field-wide">
+            <span>Relays</span>
+            <textarea id="relayUrls" name="relayUrls" rows="4" spellcheck="false"></textarea>
+          </label>
+
+          <button id="submitButton" class="submit" type="submit">
+            <span>Send request</span>
+          </button>
+        </form>
+
+        <section class="status-grid" aria-label="Request state">
+          <div>
+            <span class="metric-label">Request</span>
+            <output id="requestId">-</output>
+          </div>
+          <div>
+            <span class="metric-label">Published</span>
+            <output id="publishedCount">0</output>
+          </div>
+          <div>
+            <span class="metric-label">Invoices</span>
+            <output id="invoiceCount">0</output>
+          </div>
+          <div>
+            <span class="metric-label">Workers</span>
+            <output id="workerCount">0</output>
+          </div>
+        </section>
+      </section>
+
+      <aside class="results" aria-live="polite">
+        <div class="results-head">
+          <div>
+            <p class="eyebrow">Worker replies</p>
+            <h2>Invoices</h2>
+          </div>
+          <button id="clearButton" class="ghost" type="button">Clear</button>
+        </div>
+
+        <div id="emptyState" class="empty-state">
+          <span class="pulse-dot"></span>
+          Waiting for kind 6000 responses
+        </div>
+
+        <div id="invoiceList" class="invoice-list"></div>
+
+        <template id="invoiceTemplate">
+          <article class="invoice-card">
+            <div class="invoice-meta">
+              <div>
+                <strong data-role="status">WAITING_FOR_PAYMENT</strong>
+                <span data-role="amount"></span>
+              </div>
+              <small data-role="worker"></small>
+            </div>
+            <canvas data-role="qr" width="220" height="220" aria-label="Lightning invoice QR"></canvas>
+            <textarea data-role="invoice" rows="5" readonly></textarea>
+            <button data-role="copy" class="copy-button" type="button">Copy invoice</button>
+          </article>
+        </template>
+      </aside>
+    </main>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
